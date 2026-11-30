@@ -1,0 +1,126 @@
+import java.util.Locale;
+
+public class Helper {
+    public static void hi(){
+        System.out.println("Hi!");
+
+        // recursive call
+        hi();
+    }
+
+    public static void step(int stepsLeft){
+        System.out.println("Making a step! Steps left: "+ stepsLeft);
+        // base case
+        if(stepsLeft == 1) System.out.println("Done!");
+        else {
+            step(stepsLeft - 1); // to make 4 steps we need to make 3 steps first and so on
+        }
+    }
+
+    public static int sumToN(int n){
+        // 1 + 2 + 3 + ... + n
+        // iterative way - loops
+//        int sum = 0;
+//
+//        for (int i = 1; i <= n; i++) {
+//            sum += i;
+//        }
+//        return sum;
+
+        // recursive way
+        //base step
+        if(n == 1) return 1;
+        // recursive step
+        return sumToN(n-1) + n;
+    }
+
+    // factorial
+    // 4! = 1 * 2 *3 *4
+    // n! = n * (n-1)!
+    // 1! = 0! = 1
+    public static long factorial(int n){
+        // base step
+        if(n <= 1) return 1;
+        // recursive step
+        return factorial(n-1) * n;
+    }
+
+    // palindrome recursively
+    public static boolean isPalindrome(String s){
+        s = s.toLowerCase();
+        System.out.println("Current string: " + s);
+        // base case "" "a"
+        if(s.length() <= 1) return true;
+        // compare 1st and last letter
+        else if (s.charAt(0) != s.charAt(s.length()-1)) {
+            return false;
+        }
+        else{
+            // kayak
+            // aya
+            // y
+            // remove first and last letter
+            return isPalindrome(s.substring(1,s.length()-1)); // [1,s.len - 1)
+        }
+    }
+
+    // Fibonacci
+    // fibonacci sequence: 0 1 1 2 3 5 8 13 21 34 55 89
+    public static long fibonacci(int n){
+        // base case
+        if(n <= 1) return n;
+        // recursive step
+        else return fibonacci(n-1) + fibonacci(n-2);
+    }
+
+    static long [] memory = new long[100000]; // n+1
+    // defualt value is 0
+    // {0,0,0,0...0}
+
+    public static long fibonacciMemoization(int n){
+        // base case
+        if(n <= 1) return n;
+
+        else if(memory[n] != 0) return memory[n]; // if we calculated it just return
+        //caluculate only once
+        else {
+            memory[n] = fibonacciMemoization(n-1) + fibonacciMemoization(n-2);
+        }
+        // recursive step
+        return  memory[n];
+    }
+
+    // frog that jumps on rocks to go to the other side of river
+    // it has max jump parameter which tells us how big jump can be
+
+    public static int frogJump(int rocks, int maxJump){
+        // base cases
+        // legal path - we end up on the other side
+        if(rocks == 0) return 1;
+        // illegal path - we missed the shore and ended up in another river
+        if(rocks < 0) return 0;
+
+        int totalWays = 0;
+
+        for (int jumpSize = 1; jumpSize <= maxJump; jumpSize++) {
+            totalWays += frogJump(rocks - jumpSize,maxJump);
+        }
+
+        return totalWays;
+    }
+
+    public static void hanoiTower(int nDiscs, char from, char interTower, char to){
+        // base case 1 disk left (just move it)
+        if(nDiscs == 1){
+            System.out.println("Move disk 1 from " + from + " to " + to);
+
+        }else {
+            // Step1: move n-1 disks from "from" to "interTower"
+            hanoiTower(nDiscs - 1, from, to, interTower);
+            // Step2: move single largest disk from "from" to "to"
+            System.out.println("Move disk " + nDiscs + " from " + from + " to " + to);
+            // Step3: move n-1 disks from inter to "to"
+            hanoiTower(nDiscs - 1, interTower, from, to);
+        }
+    }
+}
