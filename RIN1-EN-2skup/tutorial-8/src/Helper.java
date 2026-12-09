@@ -32,6 +32,18 @@ public class Helper {
         else return sumUpToN(n-1) + n;
     }
 
+    /*
+     Example:
+     sumUpToN(3)
+     sumUpToN(3) = sumUpToN(2) + 3
+     sumUpToN(2) = sumUpToN(1) + 2
+     sumUpToN(1) = 1
+
+     Going back up:
+     sumUpToN(2) = 1 + 2 = 3
+     sumUpToN(3) = 3 + 3 = 6
+    */
+
     // factorial
     // n! = n * (n-1)! = 1*2*3*4...*n
     // 1!=0!=1
@@ -41,6 +53,23 @@ public class Helper {
         if(n <= 1) return 1; // given to us by the formula
         else return factorial(n-1) * n;
     }
+
+    /*
+     Example:
+     factorial(5)
+       5 * factorial(4)
+           4 * factorial(3)
+               3 * factorial(2)
+                   2 * factorial(1)
+                        = 1
+
+     Going back up:
+     factorial(1) = 1
+     factorial(2) = 2
+     factorial(3) = 6
+     factorial(4) = 24
+     factorial(5) = 120
+    */
 
     // palindromes
     public static boolean isPalindrome(String s){
@@ -60,6 +89,20 @@ public class Helper {
         // recursive step
         return fibonacci(n-1) + fibonacci(n-2);
     }
+
+    /*
+     Example:
+     fibonacci(3)
+        fibonacci(2)
+            fibonacci(1) = 1
+            fibonacci(0) = 0
+            => 1 + 0 = 1
+        fibonacci(1) = 1
+        => 1 + 1 = 2
+
+     Complexity: O(2^n)
+     (Many repeated computations; memoization can fix this.)
+    */
 
     // memoization - calculate each thing only once
     static long [] memory = new long[10000]; // n+1 if we now n
@@ -89,6 +132,22 @@ public class Helper {
         return ways;
     }
 
+    /*
+     frogJumping(3, 2)
+          ├── jump 1 → frogJumping(2, 2)
+          │            ├── jump 1 → frogJumping(1, 2)
+          │            │            ├── jump 1 → frogJumping(0, 2) = 1
+          │            │            └── jump 2 → frogJumping(-1, 2) = 0
+          │            │            (total for frogJumping(1, 2) = 1 + 0 = 1)
+          │            └── jump 2 → frogJumping(0, 2) = 1
+          │            (total for frogJumping(2, 2) = 1 + 1 = 2)
+          └── jump 2 → frogJumping(1, 2)
+                       ├── jump 1 → frogJumping(0, 2) = 1
+                       └── jump 2 → frogJumping(-1, 2) = 0
+                       (total for frogJumping(1, 2) = 1)
+     (total for frogJumping(3, 2) = 2 + 1 = 3)
+    */
+
 
     // Hanoi Towers
     public static void doHanoiTower(int nDisks, char from, char to, char sparePillar){
@@ -106,5 +165,21 @@ public class Helper {
         doHanoiTower(nDisks-1, sparePillar, to, from);
 
     }
+
+    /*
+     Example flow for doHanoiTower(3, A, C, B):  (from=A, to=C, spare=B)
+
+     Move 2 disks from A → B
+        Move 1 disk A → C
+        Move 2nd disk A → B
+        Move 1 disk C → B
+
+     Move disk 3 A → C
+
+     Move 2 disks from B → C
+        Move 1 disk B → A
+        Move 2nd disk B → C
+        Move 1 disk A → C
+    */
 
 }

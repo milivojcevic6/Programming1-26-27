@@ -21,6 +21,18 @@ public class Helper {
         else return sumToN(n-1) + n;
     }
 
+    /*
+     Example:
+     sumToN(3)
+     sumToN(3) = sumToN(2) + 3
+     sumToN(2) = sumToN(1) + 2
+     sumToN(1) = 1
+
+     Going back up:
+     sumToN(2) = 1 + 2 = 3
+     sumToN(3) = 3 + 3 = 6
+    */
+
     // factorial 4! = 1*2*3*4 = 4*3!
     // 3! = 1*2*3 = 3 * 2!
     // 2! = 1*2 = 2 * 1!
@@ -40,6 +52,23 @@ public class Helper {
         if(n <= 1) return 1;
         else return factorial(n-1) * n;
     }
+
+    /*
+     Example:
+     factorial(5)
+       5 * factorial(4)
+           4 * factorial(3)
+               3 * factorial(2)
+                   2 * factorial(1)
+                        = 1
+
+     Going back up:
+     factorial(1) = 1
+     factorial(2) = 2
+     factorial(3) = 6
+     factorial(4) = 24
+     factorial(5) = 120
+    */
 
     // palindrome - racecar, kayak, anavolimilovana
     // recursive solution
@@ -66,6 +95,20 @@ public class Helper {
         // recursive formula
         else return fibonacci(n-1) + fibonacci(n-2);
     }
+
+    /*
+     Example:
+     fibonacci(3)
+        fibonacci(2)
+            fibonacci(1) = 1
+            fibonacci(0) = 0
+            => 1 + 0 = 1
+        fibonacci(1) = 1
+        => 1 + 1 = 2
+
+     Complexity: O(2^n)
+     (Many repeated computations; memoization can fix this.)
+    */
 
     static long [] memo = new long [100000]; // if we know n then len is n+1
     // default value for long -> 0 {0,0,0,0,0,0,0....0}
@@ -97,4 +140,20 @@ public class Helper {
 
         return ways;
     }
+
+    /*
+     frogJumping(3, 2)
+          ├── jump 1 → frogJumping(2, 2)
+          │            ├── jump 1 → frogJumping(1, 2)
+          │            │            ├── jump 1 → frogJumping(0, 2) = 1
+          │            │            └── jump 2 → frogJumping(-1, 2) = 0
+          │            │            (total for frogJumping(1, 2) = 1 + 0 = 1)
+          │            └── jump 2 → frogJumping(0, 2) = 1
+          │            (total for frogJumping(2, 2) = 1 + 1 = 2)
+          └── jump 2 → frogJumping(1, 2)
+                       ├── jump 1 → frogJumping(0, 2) = 1
+                       └── jump 2 → frogJumping(-1, 2) = 0
+                       (total for frogJumping(1, 2) = 1)
+     (total for frogJumping(3, 2) = 2 + 1 = 3)
+    */
 }
